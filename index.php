@@ -1,25 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
     <title>Plaisir des Femmes</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <?php include __DIR__ . '/partials/_head.php'; ?>
 </head>
 
 <body>
 
-<!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-danger">
-    <div class="container">
-        <span class="navbar-brand fw-bold">Plaisir des Femmes</span>
-        <div class="ms-auto">
-            <a href="view-user.html" class="btn btn-outline-light me-2">Espace cliente</a>
-            <a href="view-admin.html" class="btn btn-light text-danger">Admin</a>
-        </div>
-    </div>
-</nav>
+<?php include __DIR__ . '/partials/_navbar.php'; ?>
+
 
 <!-- HERO -->
 <section class="text-white d-flex align-items-center"
@@ -27,7 +16,7 @@ style="background-image:url('image/salon.jpg'); background-size:cover; backgroun
     <div class="container text-center bg-dark bg-opacity-75 p-4 rounded">
         <h1 class="fw-bold">Salon de coiffure & beauté féminine</h1>
         <p>Un espace où chaque femme ressort confiante, belle et épanouie</p>
-        <a href="view-user.html" class="btn btn-danger">Prendre rendez-vous</a>
+        <a href="view-user.php" class="btn btn-danger">Prendre rendez-vous</a>
     </div>
 </section>
 
@@ -54,7 +43,7 @@ style="background-image:url('image/salon.jpg'); background-size:cover; backgroun
             <div class="card-body">
                 <h6 class="text-danger fw-bold">Coiffure</h6>
                 <p class="small">Coiffures modernes et personnalisées selon votre style.</p>
-                <a href="view-user.html" class="btn btn-outline-danger btn-sm">Réserver</a>
+                <a href="view-user.php" class="btn btn-outline-danger btn-sm">Réserver</a>
             </div>
         </div>
     </div>
@@ -77,7 +66,7 @@ style="background-image:url('image/salon.jpg'); background-size:cover; backgroun
             <div class="card-body">
                 <h6 class="text-danger fw-bold">Maquillage</h6>
                 <p class="small">Mise en beauté professionnelle pour événements.</p>
-                <a href="view-user.html" class="btn btn-outline-danger btn-sm">Réserver</a>
+                <a href="view-user.php" class="btn btn-outline-danger btn-sm">Réserver</a>
             </div>
         </div>
     </div>
@@ -100,7 +89,7 @@ style="background-image:url('image/salon.jpg'); background-size:cover; backgroun
             <div class="card-body">
                 <h6 class="text-danger fw-bold">Tresses africaines</h6>
                 <p class="small">Tresses modernes et traditionnelles soignées.</p>
-                <a href="view-user.html" class="btn btn-outline-danger btn-sm">Réserver</a>
+                <a href="view-user.php" class="btn btn-outline-danger btn-sm">Réserver</a>
             </div>
         </div>
     </div>
@@ -123,7 +112,7 @@ style="background-image:url('image/salon.jpg'); background-size:cover; backgroun
             <div class="card-body">
                 <h6 class="text-danger fw-bold">Manucure & pédicure</h6>
                 <p class="small">Soins esthétiques élégants et relaxants.</p>
-                <a href="view-user.html" class="btn btn-outline-danger btn-sm">Réserver</a>
+                <a href="view-user.php" class="btn btn-outline-danger btn-sm">Réserver</a>
             </div>
         </div>
     </div>
@@ -146,7 +135,7 @@ style="background-image:url('image/salon.jpg'); background-size:cover; backgroun
             <div class="card-body">
                 <h6 class="text-danger fw-bold">Extensions de cils</h6>
                 <p class="small">Regard intense et naturel.</p>
-                <a href="view-user.html" class="btn btn-outline-danger btn-sm">Réserver</a>
+                <a href="view-user.php" class="btn btn-outline-danger btn-sm">Réserver</a>
             </div>
         </div>
     </div>
@@ -171,7 +160,7 @@ style="background-image:url('image/salon.jpg'); background-size:cover; backgroun
                 <p class="small">
                     Traitements nourrissants, réparateurs et hydratants pour cheveux naturels ou traités.
                 </p>
-                <a href="view-user.html" class="btn btn-outline-danger btn-sm">Réserver</a>
+                <a href="view-user.php" class="btn btn-outline-danger btn-sm">Réserver</a>
             </div>
         </div>
     </div>
@@ -190,11 +179,7 @@ style="background-image:url('image/salon.jpg'); background-size:cover; backgroun
 
 </div>
 </section>
-
-<!-- FOOTER -->
-<footer class="bg-danger text-white text-center py-3">
-    © 2026 — <strong>Plaisir des Femmes</strong>
-</footer>
+<?php include __DIR__ . '/partials/_footer.php'; ?>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>

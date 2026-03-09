@@ -1,26 +1,15 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
     <title>Plaisir des Femmes-Espace cliente</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <?php include __DIR__ . '/partials/_head.php'; ?>
 </head>
 
 <body class="bg-light">
 
-<!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-danger shadow">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="index.html">
-            Plaisir des Femmes
-        </a>
-        <div class="ms-auto">
-            <a href="view-admin.html" class="btn btn-outline-light btn-sm">Admin</a>
-        </div>
-    </div>
-</nav>
+<?php include __DIR__ . '/partials/_navbar.php'; ?>
+
+
 
 <!-- TITRE -->
 <section class="py-4 text-center bg-white">
@@ -125,10 +114,7 @@
     </div>
 </section>
 
-<!-- FOOTER -->
-<footer class="bg-danger text-white text-center py-3">
-    © 2026 — <strong>Plaisir des Femmes</strong>
-</footer>
+<?php include __DIR__ . '/partials/_footer.php'; ?>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>

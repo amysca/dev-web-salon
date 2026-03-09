@@ -1,22 +1,13 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
   <title>Plaisir des Femmes – Administration</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <?php include __DIR__ . '/partials/_head.php'; ?>
 </head>
 
 <body class="bg-light">
 
-<!-- NAVBAR -->
-<nav class="navbar navbar-dark bg-danger shadow">
-  <div class="container">
-    <span class="navbar-brand fw-bold">Espace administrateur</span>
-    <span class="badge bg-light text-danger fw-bold">Admin</span>
-  </div>
-</nav>
+<?php include __DIR__ . '/partials/_navbar.php'; ?>
 
 <!-- CONTENU -->
 <main class="container my-5">
@@ -114,10 +105,7 @@
   </div>
 </main>
 
-<!-- FOOTER -->
-<footer class="bg-danger text-light text-center py-3">
-  © 2026 — <strong>Plaisir des Femmes</strong>
-</footer>
+<?php include __DIR__ . '/partials/_footer.php'; ?>
 
 </body>
 </html>
