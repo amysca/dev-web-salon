@@ -1,186 +1,154 @@
 <!DOCTYPE html>
+<?php
+$page_title = "Accueil";
+?>
 <html lang="fr">
-<head>
-    <title>Plaisir des Femmes</title>
-    <?php include __DIR__ . '/partials/_head.php'; ?>
-</head>
 
-<body>
+<?php include __DIR__ . '/partials/_head.php'; ?>
+
+<body class="bg-pink">
 
 <?php include __DIR__ . '/partials/_navbar.php'; ?>
+
+<!-- la configuration pour le livrable3 -->
+
+
 
 
 <!-- HERO -->
 <section class="text-white d-flex align-items-center"
-style="background-image:url('image/salon.jpg'); background-size:cover; background-position:center; min-height:60vh;">
-    <div class="container text-center bg-dark bg-opacity-75 p-4 rounded">
-        <h1 class="fw-bold">Salon de coiffure & beauté féminine</h1>
-        <p>Un espace où chaque femme ressort confiante, belle et épanouie</p>
-        <a href="view-user.php" class="btn btn-danger">Prendre rendez-vous</a>
+         style="background-image: url('assets/img/salon.jpg'); 
+                background-size: cover; 
+                background-position: center; 
+                min-height: 50vh;">
+    <div class="container text-center">
+        <div class="bg-dark bg-opacity-50 p-5 rounded-4 d-inline-block">
+            <h1 class="fw-bold display-5 mb-2">Salon de coiffure & beauté féminine</h1>
+            <p class="lead mb-4">
+                Un espace dédié à la beauté, au bien-être et à la valorisation de chaque femme.
+            </p>
+            <a href="view-user.php" class="btn btn-danger btn-lg px-5">Prendre rendez-vous</a>
+        </div>
     </div>
 </section>
 
 <!-- PRÉSENTATION -->
-<section class="py-3 bg-light text-center">
+<section class="py-4 bg-white text-center">
     <div class="container">
-        <h2 class="text-danger fw-bold mb-2">Notre univers</h2>
+        <h2 class="text-danger fw-bold mb-3">Notre univers</h2>
         <p class="mb-0">
-            Chez <strong>Plaisir des Femmes</strong>, chaque cliente vit un moment de détente,
-            de valorisation et de bien-être.
+            Chez <strong>Plaisir des Femmes</strong>, nous offrons bien plus qu’un simple service :
+            une expérience unique où chaque cliente se sent valorisée, écoutée et sublimée.
+            Nos prestations sont réalisées avec soin, professionnalisme et passion.
         </p>
     </div>
 </section>
 
 <!-- SERVICES -->
-<section class="py-4">
-<div class="container">
+<?php
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/src/ServiceRepository.php';
 
-<!-- SERVICE 1 coiffure -->
-<div class="row align-items-center mb-3">
-    <div class="col-md-6">
-        <div class="card text-center shadow-sm">
-            <img src="image/coiffure.png" class="img-fluid mx-auto mt-2" alt="Coiffure">
-            <div class="card-body">
-                <h6 class="text-danger fw-bold">Coiffure</h6>
-                <p class="small">Coiffures modernes et personnalisées selon votre style.</p>
-                <a href="view-user.php" class="btn btn-outline-danger btn-sm">Réserver</a>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="card border-danger text-center shadow-sm">
-            <div class="card-body">
-                <p class="fw-bold text-danger mb-1">★★★★★</p>
-                <p class="small mb-0">« Je ressors toujours confiante et rayonnante. »</p>
-                <span class="badge bg-danger">Amina</span>
-            </div>
-        </div>
-    </div>
-</div>
+$services_repo = new ServiceRepository($pdo);
+$services = $services_repo->all();
+?>
 
-<!-- SERVICE 2  maquillage-->
-<div class="row align-items-center mb-3 flex-md-row-reverse">
-    <div class="col-md-6">
-        <div class="card text-center shadow-sm">
-            <img src="image/makup.jpg" class="img-fluid mx-auto mt-2" alt="Maquillage">
-            <div class="card-body">
-                <h6 class="text-danger fw-bold">Maquillage</h6>
-                <p class="small">Mise en beauté professionnelle pour événements.</p>
-                <a href="view-user.php" class="btn btn-outline-danger btn-sm">Réserver</a>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="card border-danger text-center shadow-sm">
-            <div class="card-body">
-                <p class="fw-bold text-danger mb-1">★★★★★</p>
-                <p class="small mb-0">« Naturel, élégant et longue tenue. »</p>
-                <span class="badge bg-danger">Fatou</span>
-            </div>
-        </div>
-    </div>
-</div>
+<section class="py-5">
+    <div class="container">
 
-<!-- SERVICE 3 tresse -->
-<div class="row align-items-center mb-3">
-    <div class="col-md-6">
-        <div class="card text-center shadow-sm">
-            <img src="image/tresse.png" class="img-fluid mx-auto mt-2" alt="Tresses">
-            <div class="card-body">
-                <h6 class="text-danger fw-bold">Tresses africaines</h6>
-                <p class="small">Tresses modernes et traditionnelles soignées.</p>
-                <a href="view-user.php" class="btn btn-outline-danger btn-sm">Réserver</a>
+        <?php if (empty($services)): ?>
+            <div class="alert alert-warning text-center">
+                Aucun service disponible pour le moment.
             </div>
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="card border-danger text-center shadow-sm">
-            <div class="card-body">
-                <p class="fw-bold text-danger mb-1">★★★★★</p>
-                <p class="small mb-0">« Travail précis et très professionnel. »</p>
-                <span class="badge bg-danger">Mariam</span>
-            </div>
-        </div>
-    </div>
-</div>
+        <?php else: ?>
 
-<!-- SERVICE 4 peducure manucure-->
-<div class="row align-items-center mb-3 flex-md-row-reverse">
-    <div class="col-md-6">
-        <div class="card text-center shadow-sm">
-            <img src="image/manucure.png" class="img-fluid mx-auto mt-2" alt="Manucure">
-            <div class="card-body">
-                <h6 class="text-danger fw-bold">Manucure & pédicure</h6>
-                <p class="small">Soins esthétiques élégants et relaxants.</p>
-                <a href="view-user.php" class="btn btn-outline-danger btn-sm">Réserver</a>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="card border-danger text-center shadow-sm">
-            <div class="card-body">
-                <p class="fw-bold text-danger mb-1">★★★★★</p>
-                <p class="small mb-0">« Un vrai moment de détente. »</p>
-                <span class="badge bg-danger">Khadija</span>
-            </div>
-        </div>
-    </div>
-</div>
+            <?php foreach ($services as $service): ?>
 
-<!-- SERVICE 5 extension-->
-<div class="row align-items-center mb-3">
-    <div class="col-md-6">
-        <div class="card text-center shadow-sm">
-            <img src="image/extensionCil.jpg" class="img-fluid mx-auto mt-2" alt="Cils">
-            <div class="card-body">
-                <h6 class="text-danger fw-bold">Extensions de cils</h6>
-                <p class="small">Regard intense et naturel.</p>
-                <a href="view-user.php" class="btn btn-outline-danger btn-sm">Réserver</a>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="card border-danger text-center shadow-sm">
-            <div class="card-body">
-                <p class="fw-bold text-danger mb-1">★★★★★</p>
-                <p class="small mb-0">« Résultat magnifique et durable. »</p>
-                <span class="badge bg-danger">Nadia</span>
-            </div>
-        </div>
-    </div>
-</div>
+                <div class="row align-items-center mb-5 <?php echo ($service['id'] % 2 === 0) ? 'flex-md-row-reverse' : ''; ?>">
 
-<!-- SERVICE 6 : soin-->
-<div class="row align-items-center mb-3 flex-md-row-reverse">
-    <div class="col-md-6">
-        <div class="card text-center shadow-sm">
-            <img src="image/soin.png" class="img-fluid mx-auto mt-2" alt="Soins capillaires">
-            <div class="card-body">
-                <h6 class="text-danger fw-bold">Soins capillaires</h6>
-                <p class="small">
-                    Traitements nourrissants, réparateurs et hydratants pour cheveux naturels ou traités.
-                </p>
-                <a href="view-user.php" class="btn btn-outline-danger btn-sm">Réserver</a>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="card border-danger text-center shadow-sm">
-            <div class="card-body">
-                <p class="fw-bold text-danger mb-1">★★★★★</p>
-                <p class="small mb-0">
-                    « Mes cheveux sont plus doux, brillants et renforcés. »
-                </p>
-                <span class="badge bg-danger">Salma</span>
-            </div>
-        </div>
-    </div>
-</div>
+                    <!-- SERVICE -->
+                    <div class="col-md-6">
+                        <div class="card shadow-sm h-100 text-center p-3">
 
-</div>
+                            <!-- IMAGE UNIFORME (comme admin) -->
+                            <?php if (!empty($service['image'])): ?>
+                                <img src="assets/img/<?php echo htmlspecialchars($service['image']); ?>" 
+                                     class="img-fluid mb-3 service-img"
+                                     alt="<?php echo htmlspecialchars($service['nom']); ?>">
+                            <?php endif; ?>
+
+                            <div class="card-body">
+
+                                <!-- NOM -->
+                                <h5 class="text-danger fw-bold mb-2">
+                                    <?php echo htmlspecialchars($service['nom']); ?>
+                                </h5>
+
+                                <!-- DESCRIPTION -->
+                                <p class="small text-muted">
+                                    <?php echo htmlspecialchars($service['description']); ?>
+                                    <br><br>
+                                    Profitez d’un service personnalisé adapté à vos besoins,
+                                    réalisé avec des produits de qualité professionnelle pour un résultat durable.
+                                </p>
+
+                                <!-- INFOS -->
+                                <div class="d-flex justify-content-center gap-3 mb-3 flex-wrap">
+
+                                    <?php if (!empty($service['prix'])): ?>
+                                        <span class="badge bg-danger">
+                                            <?php echo htmlspecialchars($service['prix']); ?> $
+                                        </span>
+                                    <?php endif; ?>
+
+                                    <?php if (!empty($service['duree'])): ?>
+                                        <span class="badge bg-dark">
+                                            ⏱ <?php echo htmlspecialchars($service['duree']); ?>
+                                        </span>
+                                    <?php endif; ?>
+
+                                </div>
+
+                                <!-- BOUTON -->
+                                <a href="<?= isset($_SESSION['user']) ? 'view-user.php?id='.$service['id'] : 'login.php' ?>" 
+                                class="btn btn-outline-danger btn-sm px-4">
+                                    Réserver
+                                </a>
+
+                                </div>
+                        </div>
+                    </div>
+
+                    <!-- AVIS CLIENT (depuis ADMIN) -->
+                    <div class="col-md-6">
+                        <div class="card border-danger text-center shadow-sm h-100 p-4 d-flex justify-content-center">
+
+                            <p class="fw-bold text-danger mb-2">
+                                ★★★★★
+                            </p>
+
+                            <p class="small mb-2">
+                                « <?= htmlspecialchars($service['avis'] ?? 'Service excellent') ?> »
+                            </p>
+
+                            <span class="badge bg-danger">
+                                <?= htmlspecialchars($service['client'] ?? 'Cliente') ?>
+                            </span>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            <?php endforeach; ?>
+
+        <?php endif; ?>
+
+    </div>
 </section>
-<?php include __DIR__ . '/partials/_footer.php'; ?>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<?php include __DIR__ . '/partials/_footer.php'; ?>
+<?php include __DIR__ . '/partials/_libjs.php'; ?>
+
 </body>
 </html>

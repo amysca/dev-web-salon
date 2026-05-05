@@ -1,8 +1,0 @@
-[
- { "id":1, "titre":"Coiffure", "duree":"45 min", "prix":40 },
- { "id":2, "titre":"Soins capillaires", "duree":"60 min", "prix":50 },
- { "id":3, "titre":"Maquillage", "duree":"30 min", "prix":35 },
- { "id":4, "titre":"Tresses africaines", "duree":"120 min", "prix":80 },
- { "id":5, "titre":"Manucure", "duree":"40 min", "prix":30 },
- { "id":6, "titre":"Extensions de cils", "duree":"90 min", "prix":70 }
-]

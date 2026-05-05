@@ -1,0 +1,21 @@
+
+Validation automatique
+dev-web-salon
+
+## GROUP 1
+Structure du projet
+* index.php : OK
+* view-user.php : OK
+* view-admin.php : OK
+* data : OK
+* partials/_head.php : OK
+* partials/_navbar.php : OK
+* partials/_footer.php : OK
+* partials/_libjs.php : OK
+* src/JsonRepository.php : OK
+* assets/css/styles.css : FAIL
+    - manquant
+* assets/img : OK
+
+--------------
+
